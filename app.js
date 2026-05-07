@@ -1,40 +1,5 @@
 const STORAGE_KEY = "call-coaching-tracker.records";
 
-const demoRecords = [
-  {
-    id: "demo-1",
-    repName: "Avery Stone",
-    callName: "Acme discovery call",
-    callDate: "2026-05-07",
-    callType: "Discovery",
-    score: 4,
-    status: "In progress",
-    focusArea: "Discovery depth",
-    dueDate: "2026-05-10",
-    strengths: "Set a clear agenda and uncovered the buyer's expansion goal.",
-    feedback:
-      "Ask one more layer of impact questions before moving into product fit so the value story is easier to quantify.",
-    nextAction: "Practice a 3-question impact sequence before the next discovery call.",
-    createdAt: "2026-05-07T15:00:00.000Z",
-  },
-  {
-    id: "demo-2",
-    repName: "Jordan Lee",
-    callName: "Northstar renewal review",
-    callDate: "2026-05-06",
-    callType: "Renewal",
-    score: 5,
-    status: "Done",
-    focusArea: "Executive recap",
-    dueDate: "2026-05-08",
-    strengths: "Summarized outcomes clearly and confirmed the customer's timeline.",
-    feedback:
-      "Strong close. Keep using the recap structure: business goal, proof point, next decision.",
-    nextAction: "Share recap template with the team during coaching huddle.",
-    createdAt: "2026-05-06T18:30:00.000Z",
-  },
-];
-
 const state = {
   records: [],
   searchTerm: "",
@@ -61,8 +26,7 @@ function loadRecords() {
   const savedRecords = localStorage.getItem(STORAGE_KEY);
 
   if (!savedRecords) {
-    state.records = demoRecords;
-    saveRecords();
+    state.records = [];
     return;
   }
 
@@ -84,7 +48,7 @@ function handleFormSubmit(event) {
 
   const formData = new FormData(elements.form);
   const record = {
-    id: crypto.randomUUID(),
+    id: createRecordId(),
     repName: getValue(formData, "repName"),
     callName: getValue(formData, "callName"),
     callDate: getValue(formData, "callDate"),
@@ -108,6 +72,14 @@ function handleFormSubmit(event) {
 
 function getValue(formData, key) {
   return String(formData.get(key) ?? "").trim();
+}
+
+function createRecordId() {
+  if (globalThis.crypto?.randomUUID) {
+    return globalThis.crypto.randomUUID();
+  }
+
+  return `record-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 function render() {
@@ -307,7 +279,7 @@ function importRecords(event) {
 
 function normalizeImportedRecords(records) {
   return records.map((record) => ({
-    id: String(record.id || crypto.randomUUID()),
+    id: String(record.id || createRecordId()),
     repName: String(record.repName || "Unknown teammate"),
     callName: String(record.callName || "Untitled call"),
     callDate: String(record.callDate || new Date().toISOString().slice(0, 10)),
