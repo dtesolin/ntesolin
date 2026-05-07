@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call Coaching Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Call Coaching Tracker home">
+          <span class="brand-mark" aria-hidden="true">CC</span>
+          <span>Call Coaching Tracker</span>
+        </a>
+        <div class="nav-actions">
+          <a href="#tracker" class="button button-ghost">Track feedback</a>
+          <a href="#insights" class="button button-primary">View insights</a>
+        </div>
+      </nav>
+
+      <section id="top" class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Feedback, follow-up, and measurable coaching</p>
+          <h1>Turn call notes into repeatable coaching wins.</h1>
+          <p class="hero-text">
+            Capture the best moments, coaching opportunities, next steps, and
+            follow-up commitments from every customer call in one private,
+            browser-based workspace.
+          </p>
+          <div class="hero-actions">
+            <a href="#tracker" class="button button-primary">Log a call</a>
+            <a href="#coaching-log" class="button button-secondary">Review coaching log</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Coaching workflow summary">
+          <div class="card-header">
+            <span class="status-dot"></span>
+            Live coaching loop
+          </div>
+          <ol class="workflow-list">
+            <li>
+              <span>1</span>
+              <div>
+                <strong>Capture feedback</strong>
+                <p>Record strengths, opportunities, and customer context.</p>
+              </div>
+            </li>
+            <li>
+              <span>2</span>
+              <div>
+                <strong>Coach the skill</strong>
+                <p>Assign a focus area, next step, owner, and due date.</p>
+              </div>
+            </li>
+            <li>
+              <span>3</span>
+              <div>
+                <strong>Track progress</strong>
+                <p>Filter open work, review trends, and export your log.</p>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section id="insights" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Coaching pulse</p>
+          <h2>Your feedback dashboard</h2>
+          <p>
+            Metrics update automatically from the call records stored in this
+            browser.
+          </p>
+        </div>
+
+        <div class="metrics-grid" aria-live="polite">
+          <article class="metric-card">
+            <span>Total calls</span>
+            <strong id="totalCalls">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Open coaching items</span>
+            <strong id="openItems">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Average call score</span>
+            <strong id="avgScore">-</strong>
+          </article>
+          <article class="metric-card">
+            <span>Top focus area</span>
+            <strong id="topFocus">-</strong>
+          </article>
+        </div>
+      </section>
+
+      <section id="tracker" class="section tracker-layout">
+        <div class="panel form-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">New record</p>
+            <h2>Log call feedback</h2>
+            <p>
+              Save structured feedback and follow-up actions. Everything stays
+              in local storage unless you export it.
+            </p>
+          </div>
+
+          <form id="feedbackForm" class="feedback-form">
+            <div class="form-grid">
+              <label>
+                Rep or teammate
+                <input id="repName" name="repName" type="text" placeholder="Avery Stone" required />
+              </label>
+              <label>
+                Customer or call name
+                <input id="callName" name="callName" type="text" placeholder="Acme discovery call" required />
+              </label>
+              <label>
+                Call date
+                <input id="callDate" name="callDate" type="date" required />
+              </label>
+              <label>
+                Call type
+                <select id="callType" name="callType">
+                  <option>Discovery</option>
+                  <option>Demo</option>
+                  <option>Follow-up</option>
+                  <option>Renewal</option>
+                  <option>Support</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>
+                Call score
+                <select id="score" name="score">
+                  <option value="5">5 - Excellent</option>
+                  <option value="4">4 - Strong</option>
+                  <option value="3">3 - Mixed</option>
+                  <option value="2">2 - Needs attention</option>
+                  <option value="1">1 - At risk</option>
+                </select>
+              </label>
+              <label>
+                Coaching status
+                <select id="status" name="status">
+                  <option>Open</option>
+                  <option>In progress</option>
+                  <option>Done</option>
+                </select>
+              </label>
+              <label>
+                Focus area
+                <input id="focusArea" name="focusArea" type="text" placeholder="Discovery questions" required />
+              </label>
+              <label>
+                Follow-up due
+                <input id="dueDate" name="dueDate" type="date" />
+              </label>
+            </div>
+
+            <label>
+              What went well?
+              <textarea id="strengths" name="strengths" rows="3" placeholder="Clear agenda, strong objection handling..." required></textarea>
+            </label>
+            <label>
+              Coaching feedback
+              <textarea id="feedback" name="feedback" rows="4" placeholder="Coach the rep to slow down before pricing and confirm business impact..." required></textarea>
+            </label>
+            <label>
+              Next action
+              <textarea id="nextAction" name="nextAction" rows="3" placeholder="Role-play discovery recap before Friday's pipeline review."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="button button-primary">Save feedback</button>
+              <button type="reset" class="button button-secondary">Clear form</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="panel tips-panel">
+          <p class="eyebrow">Suggested rubric</p>
+          <h3>Coach every call on three dimensions</h3>
+          <ul class="rubric-list">
+            <li>
+              <strong>Customer clarity</strong>
+              <span>Did the call uncover goals, pain, timing, and decision process?</span>
+            </li>
+            <li>
+              <strong>Conversation control</strong>
+              <span>Was the agenda clear, balanced, and advanced toward an outcome?</span>
+            </li>
+            <li>
+              <strong>Next-step quality</strong>
+              <span>Did the teammate leave with a committed, specific next action?</span>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="coaching-log" class="section">
+        <div class="section-heading log-heading">
+          <div>
+            <p class="eyebrow">Saved feedback</p>
+            <h2>Coaching log</h2>
+            <p>Search, filter, complete, delete, export, or import call records.</p>
+          </div>
+          <div class="data-actions">
+            <button id="exportButton" class="button button-secondary" type="button">Export JSON</button>
+            <label class="button button-secondary file-button">
+              Import JSON
+              <input id="importInput" type="file" accept="application/json" />
+            </label>
+          </div>
+        </div>
+
+        <div class="filters" role="search">
+          <label>
+            Search records
+            <input id="searchInput" type="search" placeholder="Search rep, customer, focus, or notes" />
+          </label>
+          <label>
+            Status
+            <select id="statusFilter">
+              <option value="All">All</option>
+              <option value="Open">Open</option>
+              <option value="In progress">In progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <h3>No call feedback yet</h3>
+          <p>Log your first call to start building a coaching history.</p>
+        </div>
+
+        <div id="feedbackList" class="feedback-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Built for private coaching notes. Data is saved in this browser's local
+        storage and can be exported at any time.
+      </p>
+    </footer>
+
+    <template id="feedbackCardTemplate">
+      <article class="feedback-card">
+        <div class="feedback-card-header">
+          <div>
+            <p class="card-kicker"></p>
+            <h3></h3>
+          </div>
+          <span class="score-badge"></span>
+        </div>
+        <div class="card-meta"></div>
+        <div class="card-section">
+          <strong>What went well</strong>
+          <p class="strengths"></p>
+        </div>
+        <div class="card-section">
+          <strong>Coaching feedback</strong>
+          <p class="feedback"></p>
+        </div>
+        <div class="card-section next-action-section">
+          <strong>Next action</strong>
+          <p class="next-action"></p>
+        </div>
+        <div class="card-footer">
+          <span class="status-pill"></span>
+          <div class="card-actions">
+            <button class="button button-small mark-done-button" type="button">Mark done</button>
+            <button class="button button-small delete-button" type="button">Delete</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
